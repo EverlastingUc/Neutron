@@ -183,3 +183,27 @@ test("runtime rejects oversized forged program representations before scanning",
     TypeError
   );
 });
+
+test("single-step opcode conformance covers every defined instruction", () => {
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!?";
+  for (let opcode = 0; opcode <= 15; opcode++) {
+    const result = execute(parse(alphabet[opcode]), {input: [42], fuel: 1});
+    assert.equal(result.steps, 1, "opcode " + opcode);
+    const state = result.state;
+    assert.equal(state.dp, opcode === 3 ? 1 : opcode === 4 ? 255 : 0, "DP " + opcode);
+    assert.equal(state.cp, opcode === 11 ? 1 : opcode === 12 ? 255 : 0, "CP " + opcode);
+    assert.equal(state.data[0], opcode === 1 ? 1 : opcode === 2 ? 255 : opcode === 6 ? 42 : 0, "data " + opcode);
+    assert.equal(state.control[0], opcode === 9 ? 1 : opcode === 10 ? 255 : 0, "control " + opcode);
+    assert.deepEqual([...result.output], opcode === 5 ? [0] : [], "output " + opcode);
+    const nextPC = opcode === 7 ? 2 : 1;
+    assert.equal(state.pc, nextPC, "PC " + opcode);
+    assert.equal(state.key, (opcode + state.data[state.dp] + state.dp * 3 + state.cp * 5 + nextPC) & 63, "key " + opcode);
+  }
+});
+
+test("every reserved opcode is rejected at the first symbol", () => {
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!?";
+  for (let opcode = 16; opcode < 64; opcode++) {
+    assert.throws(() => execute(parse(alphabet[opcode])), error => error.code === "E002" && error.column === 1);
+  }
+});

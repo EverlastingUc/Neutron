@@ -62,3 +62,14 @@ npm test
 ## Release gate
 
 Before v1.0.0, repeat the dependency and security review, run CI on every supported Node.js version, review all examples for secrets and unsafe trust assumptions, and obtain an independent security review appropriate to the deployment context.
+
+## Release preparation review
+
+The current implementation was reviewed against the bounded source, input, fuel,
+and telemetry contracts above. The runtime has no host I/O instructions. CLI
+file reads are bounded and signal callbacks remain application-owned.
+
+For release, re-run the full CI matrix and review the packaged files with
+`npm pack --dry-run`. The existing CLI byte-input test has a newline
+expectation mismatch; the release gate stays open until the shared test is fixed
+and CI passes. This review is a self-review and does not certify a stable release.
