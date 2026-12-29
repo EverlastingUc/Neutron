@@ -6,6 +6,9 @@ This project follows Semantic Versioning. Until v1.0.0, public APIs and language
 
 ## [Unreleased]
 
+### Release preparation
+- Stable release remains gated on a successful cross-platform CI matrix and acceptance review.
+
 ### Added
 - Release acceptance checklist, dependency-free release preflight, package-content whitelist, and cross-platform CI coverage on supported Node.js LTS lines.
 - Raised the minimum Node.js version to 22 after Node.js 20 reached end of life.
