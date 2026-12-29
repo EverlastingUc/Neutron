@@ -1,0 +1,12 @@
+{
+  "version": "electa-comparison-1",
+  "status": "draft",
+  "timeLimitSeconds": 900,
+  "tasks": [
+    {"id":"literal","brief":"Emit the single byte 0x41 and halt.","cases":[{"inputHex":"","outputHex":"41"}]},
+    {"id":"echo","brief":"Read one byte and emit it. Emit 0x00 on EOF, then halt.","cases":[{"inputHex":"41","outputHex":"41"},{"inputHex":"ff","outputHex":"ff"},{"inputHex":"","outputHex":"00"}]},
+    {"id":"pair","brief":"Emit 0x41 followed by 0x42 and halt.","cases":[{"inputHex":"","outputHex":"4142"}]},
+    {"id":"increment","brief":"Read one byte, add one modulo 256 and emit it. Treat EOF as zero, then halt.","cases":[{"inputHex":"00","outputHex":"01"},{"inputHex":"ff","outputHex":"00"},{"inputHex":"7f","outputHex":"80"},{"inputHex":"","outputHex":"01"}]},
+    {"id":"zero-test","brief":"Read one byte. Emit 0x01 if it is zero, otherwise emit 0x00. Treat EOF as zero, then halt.","cases":[{"inputHex":"00","outputHex":"01"},{"inputHex":"a5","outputHex":"00"},{"inputHex":"","outputHex":"01"}]}
+  ]
+}

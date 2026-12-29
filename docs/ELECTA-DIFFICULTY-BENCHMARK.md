@@ -40,3 +40,11 @@ Publish the challenge version, participant count, participant experience profile
 ## Current status
 
 The repository contains five starter fixtures in `challenges/starter/` and an automated manifest-driven conformance test. No independent participant study has been run. Therefore, comparative difficulty claims remain unverified.
+
+## Study preparation tooling
+
+The [study draft](../studies/electa-v1/README.md) provides language-neutral
+task briefs, byte-level cases and an anonymized report generator. The task
+manifest is still a draft. Independent review, matched Malbolge tooling,
+piloting and preregistration are required before collecting study results.
+No comparative ranking has been established.
