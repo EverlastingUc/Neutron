@@ -48,3 +48,7 @@ task briefs, byte-level cases and an anonymized report generator. The task
 manifest is still a draft. Independent review, matched Malbolge tooling,
 piloting and preregistration are required before collecting study results.
 No comparative ranking has been established.
+
+A [technical comparison](../studies/electa-v1/TECHNICAL-REVIEW.md) summarizes
+published Malbolge design evidence alongside the Electa implementation. It
+does not provide independent participant measurements.
