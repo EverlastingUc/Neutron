@@ -1,6 +1,6 @@
-# Electa Language Specification — Draft 0.1
+# Electa Language Specification — v1.0.0
 
-Status: design baseline for the v1.0.0 implementation. The source alphabet, instruction semantics, and error codes below are the current v0.1 baseline. The v1.0.0 freeze is pending release review. Changes require updating this document and its conformance fixtures together.
+Status: v1.0.0 release candidate contract. The source alphabet, instruction semantics, and error codes below preserve the v0.1 baseline. Changes require updating this document and its conformance fixtures together.
 
 ## 1. Design goals
 
@@ -143,5 +143,5 @@ This draft intentionally fixes a small machine before adding more complexity. An
 
 The v0.1 baseline defines the alphabet, opcode table, key evolution, output
 grammar, and limits in this document. Changes to any of these require matching
-conformance fixtures and a versioned specification update. The v1.0.0 release
-freeze remains subject to the release acceptance checklist.
+conformance fixtures and a versioned specification update. The v1.0.0 release candidate
+uses this frozen baseline subject to the release acceptance checklist.

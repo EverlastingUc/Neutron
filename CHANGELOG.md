@@ -6,6 +6,8 @@ This project follows Semantic Versioning. Until v1.0.0, public APIs and language
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-30
+
 ### Release preparation
 - Stable release remains gated on a successful cross-platform CI matrix and acceptance review.
 

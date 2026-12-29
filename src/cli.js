@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
 
 import { open } from "node:fs/promises";
 import { createInterface } from "node:readline";
@@ -8,7 +9,7 @@ import { parse } from "./parser.js";
 import { execute, ElectaRuntimeError } from "./runtime.js";
 import { formatResult } from "./format.js";
 
-const VERSION = "0.1.0";
+const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const MAX_SOURCE_BYTES = 1024 * 1024;
 const MAX_INPUT_BYTES = 1024 * 1024;
 const MAX_FUEL = 10_000_000;
@@ -139,7 +140,7 @@ async function runFile(filePath, options, io) {
 async function runRepl(options, io) {
   const terminal = Boolean(io.stdin.isTTY);
   const rl = createInterface({ input: io.stdin, terminal, crlfDelay: Infinity });
-  if (terminal) io.stdout.write("Electa REPL 0.1.0 — .help for commands\n");
+  if (terminal) io.stdout.write(`Electa REPL ${VERSION} — .help for commands\n`);
 
   try {
     if (terminal) io.stdout.write("electa> ");

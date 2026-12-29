@@ -13,6 +13,6 @@
 ## Open gates
 
 The CLI byte-input newline assertion was corrected. Verify the full
-cross-platform matrix before release.
+cross-platform matrix on the release commit before tagging.
 The v1.0.0 specification freeze, release version, and tag remain pending.
 No independent difficulty ranking has been established.

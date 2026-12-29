@@ -1,6 +1,6 @@
 {
   "name": "neutron-electa",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Electa esoteric programming language and Consoler defensive toolkit",
   "type": "module",
@@ -23,7 +23,9 @@
     "challenges/",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "scripts/",
+    "studies/"
   ],
   "repository": {
     "type": "git",
