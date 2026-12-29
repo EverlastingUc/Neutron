@@ -112,7 +112,7 @@ Jumps count source-symbol positions, not the number of instructions that have be
 | 14 | ROT | Rotate the data byte left. |
 | 15 | HALT | Stop successfully. |
 
-The exact arithmetic and jump rules are in the [language specification](ELECTA-LANGUAGE-SPEC.md).
+Opcodes 16 through 63 are reserved and stop execution with E002. Use the [language specification](ELECTA-LANGUAGE-SPEC.md) for exact arithmetic and jump rules.
 
 ## 8. Try the REPL
 
