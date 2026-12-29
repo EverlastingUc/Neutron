@@ -100,7 +100,7 @@ test("CLI reads byte input from a file", () => {
     writeFileSync(input, Buffer.from([65]));
     const result = run([source, "--input", input]);
     assert.equal(result.status, 0);
-    assert.equal(result.stdout, "< [ ~41 ] ; HALTED >\\n");
+    assert.equal(result.stdout, "< [ ~41 ] ; HALTED >\n");
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

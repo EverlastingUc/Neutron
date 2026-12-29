@@ -12,7 +12,7 @@
 
 ## Open gates
 
-The full test suite still fails the CLI byte-input newline assertion. Correct
-the shared CLI test and rerun the cross-platform matrix before release.
+The CLI byte-input newline assertion was corrected. Verify the full
+cross-platform matrix before release.
 The v1.0.0 specification freeze, release version, and tag remain pending.
 No independent difficulty ranking has been established.
