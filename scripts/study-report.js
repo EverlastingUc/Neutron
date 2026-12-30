@@ -70,6 +70,43 @@ export function summarize(manifest, hash, data) {
   }));
 }
 
+/** Descriptive paired solve-rate differences, resampling participants within each task. */
+export function pairedComparison(manifest, hash, data, { resamples = 2000, seed = 20261230 } = {}) {
+  summarize(manifest, hash, data);
+  if (!Number.isSafeInteger(resamples) || resamples < 100 || resamples > 10000 ||
+      !Number.isInteger(seed) || seed < 1 || seed > 0xffffffff) {
+    throw new Error("Invalid bootstrap resamples or seed.");
+  }
+  let state = seed >>> 0;
+  function random() {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    return (state >>> 0) / 0x100000000;
+  }
+  const lookup = new Map(data.records.map(r => [JSON.stringify([r.participant, r.task, r.language]), r]));
+  const tasks = manifest.tasks.map(({ id }) => {
+    const pairs = data.participants.map(participant => {
+      const solved = language => Number(lookup.get(JSON.stringify([participant, id, language])).status === "solved");
+      return solved("electa") - solved("malbolge");
+    });
+    const difference = pairs.reduce((sum, value) => sum + value, 0) / pairs.length;
+    const draws = [];
+    for (let i = 0; i < resamples; i += 1) {
+      let sum = 0;
+      for (let j = 0; j < pairs.length; j += 1) sum += pairs[Math.floor(random() * pairs.length)];
+      draws.push(sum / pairs.length);
+    }
+    draws.sort((a, b) => a - b);
+    const percentile = p => draws[Math.floor(p * (draws.length - 1))];
+    return {
+      id, participants: pairs.length, solveRateDifference: difference,
+      percentileInterval95: [percentile(0.025), percentile(0.975)]
+    };
+  });
+  return { method: "participant-paired bootstrap", resamples, seed, tasks };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const bytes = await readFile(manifestUrl);
@@ -77,8 +114,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     if (process.argv[2] === "--hash") console.log(hash);
     else {
       if (!process.argv[2]) throw new Error("Usage: node scripts/study-report.js <records.json> or --hash");
-      const report = summarize(JSON.parse(bytes), hash, JSON.parse(await readFile(process.argv[2], "utf8")));
-      console.log(JSON.stringify({manifestSha256: hash, results: report}, null, 2));
+      const manifest = JSON.parse(bytes);
+      const data = JSON.parse(await readFile(process.argv[2], "utf8"));
+      const report = summarize(manifest, hash, data);
+      console.log(JSON.stringify({manifestSha256: hash, results: report,
+        paired: pairedComparison(manifest, hash, data)}, null, 2));
     }
   } catch (error) {
     console.error(error.message);
