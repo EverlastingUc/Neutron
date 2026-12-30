@@ -1,0 +1,12 @@
+{
+  "version": "electa-comparison-2",
+  "status": "draft",
+  "timeLimitSeconds": 900,
+  "tasks": [
+    {"id":"literal","brief":"Emit the single byte 0x41 and halt. Read no input.","cases":[{"inputHex":"","outputHex":"41"}]},
+    {"id":"pair","brief":"Emit 0x41 followed by 0x42 and halt. Read no input.","cases":[{"inputHex":"","outputHex":"4142"}]},
+    {"id":"triple","brief":"Emit 0x41, 0x42, 0x43 in order and halt. Read no input.","cases":[{"inputHex":"","outputHex":"414243"}]},
+    {"id":"repeat","brief":"Emit 0x41 twice and halt. Read no input.","cases":[{"inputHex":"","outputHex":"4141"}]},
+    {"id":"reverse","brief":"Emit 0x42 followed by 0x41 and halt. Read no input.","cases":[{"inputHex":"","outputHex":"4241"}]}
+  ]
+}
