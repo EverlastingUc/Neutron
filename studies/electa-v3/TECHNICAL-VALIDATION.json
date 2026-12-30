@@ -1,0 +1,55 @@
+{
+  "manifestSha256": "e6c0fb429dad6bedbe955fc2683e1d432d849a4ec808e2b897b1d50ea465b49e",
+  "results": [
+    {
+      "id": "ascending",
+      "electa": "pass",
+      "malbolge": "pass",
+      "electaSourceSha256": "9eea4b2db5e27091bfd0388d0d60344b471f8f9188c9621f858d212d3151f6c6",
+      "malbolgeSourceSha256": "a439b6f0503461f0187a3d73772b1f63993e5d3572474ad076f4cf46d3a205a1"
+    },
+    {
+      "id": "alternating",
+      "electa": "pass",
+      "malbolge": "pass",
+      "electaSourceSha256": "854a52e4e90690f096f52e5d929ffde97cf04d5414428fb7e2ed2028e760bed4",
+      "malbolgeSourceSha256": "12d53d8b95ac66eee1188dbdb97ea303c56b3ff1375d4d1a3f671ebb1fea73c3"
+    },
+    {
+      "id": "mirror",
+      "electa": "pass",
+      "malbolge": "pass",
+      "electaSourceSha256": "cb390ee1c116b8b71691295c340341f8599d8ff155ed7d2c8ac28fbc90624a84",
+      "malbolgeSourceSha256": "a99f0995e582d8e825b614bae82e9221a945ee2b9cb2bace7176987d604c4cc1"
+    },
+    {
+      "id": "boundary",
+      "electa": "pass",
+      "malbolge": "pass",
+      "electaSourceSha256": "dde22ae409cd912b1d306020cee293dc2280a867e0cdf99c028e568ba7bd14ce",
+      "malbolgeSourceSha256": "40111a7ad67e65e5cdfb5520b00bd22650afd86cd2d9b57944b280abad828bb5"
+    },
+    {
+      "id": "symmetric",
+      "electa": "pass",
+      "malbolge": "pass",
+      "electaSourceSha256": "131cf5dca48a5942b40d1eea4eee976a219279cf7746cca4ec8e03275179ed8c",
+      "malbolgeSourceSha256": "9690b0a8746ee1b3ec217f8657cc96bb24f6f136e5347030883f20182e26d585"
+    },
+    {
+      "id": "runs",
+      "electa": "pass",
+      "malbolge": "pass",
+      "electaSourceSha256": "2b314bcc8a157dba23031ce838c4c045678e4227faa9bd4dc11ee4afd59b92b0",
+      "malbolgeSourceSha256": "7e4056ab8ed04edc88e4f642f170c89c8801e64f6a1074a69f4b6f79792bb629"
+    }
+  ],
+  "scope": "technical feasibility only",
+  "electaFuel": 1000000,
+  "malbolgeTimeoutMs": 5000,
+  "malbolgeInterpreter": "Ben Olmstead public-domain C interpreter, mirror TryItOnline/malbolge",
+  "malbolgeGenerator": "zb3/malbolge-tools linear generator with zb3/malbolge-vm",
+  "electaRuntimeGitBlob": "d4e99c6f28f7d7dd1ae28754d01ebb99b3e4d3a3",
+  "electaParserGitBlob": "cc1e2762063ad8a1a50b7947e012043de96fb390",
+  "electaLexerGitBlob": "94bc63789440f7fa07d13c8f2740a346390f2c7c"
+}
