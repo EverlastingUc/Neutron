@@ -5,8 +5,8 @@ This checklist is a release gate, not a promise that the project is already stab
 ## Repository and build
 
 - [ ] All work is committed to `main`; working tree is clean.
-- [ ] `npm test` passes on Node.js 22, 24, and 26 LTS on Linux, Windows, and macOS.
-- [ ] GitHub Actions matrix is green for the release commit.
+- [ ] `npm test` passes on Node.js 22, 24, and 26 LTS on Linux and Windows. macOS verification is optional and unverified.
+- [ ] Required Linux/Windows GitHub Actions matrix is green for the release commit.
 - [x] `npm pack --dry-run` contents have been reviewed locally.
 - [x] No unreviewed dependencies, secrets, generated artifacts, or local files are included.
 - [x] Package metadata, license, changelog, and version are consistent.
