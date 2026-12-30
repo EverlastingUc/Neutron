@@ -52,3 +52,8 @@ No comparative ranking has been established.
 A [technical comparison](../studies/electa-v1/TECHNICAL-REVIEW.md) summarizes
 published Malbolge design evidence alongside the Electa implementation. It
 does not provide independent participant measurements.
+
+The report generator also calculates participant-paired solve-rate differences
+and reproducible bootstrap intervals. These are descriptive and require
+verified participant records. Withdrawals count as unsolved in the primary
+analysis and should be examined separately in sensitivity analyses.
