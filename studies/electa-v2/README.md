@@ -27,7 +27,8 @@ to the C interpreter. It prints hashes and exact output results.
 
 ## Study status
 
-These are technical candidates. They are short, similar output-only tasks.
+The [technical difficulty review](DIFFICULTY-REVIEW.md) recommends retaining v2
+as smoke tests and developing a more varied scored set. These are short, similar output-only tasks.
 They cannot measure input handling or general language difficulty. Independent
 review and a pilot must assess difficulty, diversity, tool parity and timing.
 Replace or expand the set if needed, then preregister a new manifest hash.
