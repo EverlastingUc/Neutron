@@ -5,7 +5,7 @@
 - **Electa** — an intentionally difficult esoteric programming language. Source files use the `.el` extension.
 - **Consoler** — a defensive toolkit for opt-in application anomaly signals and development-only diagnostics. It cannot block DevTools or make hacking impossible; sensitive decisions remain server-side.
 
-**Current status:** `1.0.0` release candidate prepared. The stable tag remains gated on the cross-platform CI matrix and final acceptance checklist.
+**Current status:** `1.0.0` release candidate prepared. The stable tag remains gated on the Linux/Windows CI matrix and final acceptance checklist; macOS remains unverified.
 
 ## Getting started
 
