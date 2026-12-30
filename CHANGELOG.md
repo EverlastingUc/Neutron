@@ -9,7 +9,7 @@ This project follows Semantic Versioning. Until v1.0.0, public APIs and language
 ## [1.0.0] - 2026-12-30
 
 ### Release preparation
-- Stable release remains gated on a successful cross-platform CI matrix and acceptance review.
+- Release requires successful Linux and Windows CI on Node 22, 24 and 26. macOS remains unverified.
 
 ### Added
 - Release acceptance checklist, dependency-free release preflight, package-content whitelist, and cross-platform CI coverage on supported Node.js LTS lines.
