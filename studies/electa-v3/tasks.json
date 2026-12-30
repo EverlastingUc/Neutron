@@ -1,0 +1,44 @@
+{
+  "version": "electa-pilot-candidates-3",
+  "status": "draft-unvalidated",
+  "timeLimitSeconds": 900,
+  "scope": "fixed-output-only",
+  "tasks": [
+    {
+      "id": "ascending",
+      "brief": "Emit bytes 41 42 43 44 45 46 in order. Halt successfully and read no input.",
+      "inputHex": "",
+      "outputHex": "414243444546"
+    },
+    {
+      "id": "alternating",
+      "brief": "Emit bytes 41 42 41 42 41 42 in order. Halt successfully and read no input.",
+      "inputHex": "",
+      "outputHex": "414241424142"
+    },
+    {
+      "id": "mirror",
+      "brief": "Emit bytes 41 42 43 44 44 43 42 41 in order. Halt successfully and read no input.",
+      "inputHex": "",
+      "outputHex": "4142434444434241"
+    },
+    {
+      "id": "boundary",
+      "brief": "Emit bytes 00 FF 00 01 FF in order. Halt successfully and read no input.",
+      "inputHex": "",
+      "outputHex": "00ff0001ff"
+    },
+    {
+      "id": "symmetric",
+      "brief": "Emit bytes 10 20 30 40 30 20 10 in order. Halt successfully and read no input.",
+      "inputHex": "",
+      "outputHex": "10203040302010"
+    },
+    {
+      "id": "runs",
+      "brief": "Emit bytes 41 41 41 42 42 42 41 41 41 in order. Halt successfully and read no input.",
+      "inputHex": "",
+      "outputHex": "414141424242414141"
+    }
+  ]
+}
