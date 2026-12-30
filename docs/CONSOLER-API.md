@@ -1,5 +1,10 @@
 # Consoler API
 
+The embedded v1 signal shape `{ version, type, code? }` differs from the
+standalone Consoler server wire format. For integrations, use the explicit
+[Neutron adapter](https://github.com/EverlastingUc/consoler/blob/main/docs/NEUTRON-COMPATIBILITY.md)
+and choose a mapping appropriate to the application. Signals remain untrusted.
+
 Status: implemented in `src/consoler.js`. Read the [threat model](CONSOLER-THREAT-MODEL.md) before integrating it.
 
 ## Security boundary
