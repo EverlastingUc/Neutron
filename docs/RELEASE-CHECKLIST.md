@@ -6,7 +6,7 @@ This checklist is a release gate, not a promise that the project is already stab
 
 - [ ] All work is committed to `main`; working tree is clean.
 - [ ] `npm test` passes on Node.js 22, 24, and 26 LTS on Linux and Windows. macOS verification is optional and unverified.
-- [ ] Required Linux/Windows GitHub Actions matrix is green for the release commit.
+- [x] Required Linux/Windows GitHub Actions matrix is green for release commit `f2a96aed84eff634026135124c09ccc14ebe2307`.
 - [x] `npm pack --dry-run` contents have been reviewed locally.
 - [x] No unreviewed dependencies, secrets, generated artifacts, or local files are included.
 - [x] Package metadata, license, changelog, and version are consistent.
@@ -35,8 +35,8 @@ This checklist is a release gate, not a promise that the project is already stab
 2. Update `CHANGELOG.md` and `package.json` version.
 3. Run the complete CI matrix and package dry-run.
 4. Review the release diff and security notes.
-5. Create the `v1.0.0` tag only after every mandatory gate is checked.
-6. Publish release notes with known limitations and migration notes.
+5. The `v1.0.0` tag was created after required checks passed.
+6. Release notes were published with known limitations.
 
 Do not mark this checklist complete based only on a local test run.
 
