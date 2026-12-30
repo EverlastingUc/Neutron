@@ -1,7 +1,7 @@
 # Pilot study preparation
 
-Status: draft candidates only. Phase 1 is not fully closed. No human sessions
-or independent reviews have occurred. V2 remains a smoke-test set.
+Status: technical feasibility verified for all six draft candidates. Independent
+review and human sessions remain pending. V2 remains a smoke-test set.
 
 ## Scope
 
@@ -14,17 +14,19 @@ These are not yet a validated difficulty scale.
 
 ## Technical checks
 
-Local Electa v1.0.0 execution verified all six candidate outputs and successful
-halt with a 1,000,000 instruction fuel budget. The check used a generated
-straight-line INC/DEC/EMIT program for each candidate. Generated programs are
-not included in participant materials. This demonstrates Electa feasibility
-only. Malbolge feasibility has not yet been verified for this set.
+All six candidates passed exact-byte checks in Electa v1.0.0 and the Ben
+Olmstead C Malbolge interpreter. Electa used a 1,000,000 instruction fuel
+budget and Malbolge a 5-second timeout. See [technical evidence](TECHNICAL-VALIDATION.json)
+for manifest and source hashes. Solutions were generated for feasibility
+only and are not included in participant materials. This is not an independent
+review or a measurement of human difficulty.
 
-Before recruitment, a study lead must verify each candidate on a pinned
-Malbolge interpreter using exact bytes and successful termination, retain
-private evidence for both languages, and record versions and hashes.
-Remove or revise any task that fails on either runtime. Do not distribute
-reference solutions to participants or reviewers assessing task clarity.
+The verification command is `node scripts/verify-study-v3.js <private-solutions-dir> <malbolge-executable>`.
+It expects trusted matching .el and .mal files named by task ID. The generated
+reference programs were used in a temporary validation environment and are
+not published. Recreate them privately before reproducing the check. Pin the
+interpreter and retain private evidence before sessions. Do not distribute
+solutions to participants or reviewers assessing task clarity.
 
 ## Matched conditions
 
@@ -60,9 +62,9 @@ after filling in actual study contact, retention and withdrawal details.
 
 ## Exit criteria
 
-1. Verify both runtimes for every candidate with private reference evidence.
-2. Obtain independent review of clarity, feasibility, tool parity and overlap.
-3. Resolve issues and freeze the reviewed manifest and protocol.
+1. Technical feasibility checks for both runtimes are complete for the current manifest.
+2. Independent review of clarity, feasibility, tool parity and overlap is the next phase.
+3. Resolve review issues and freeze the reviewed manifest and protocol before recruitment.
 4. Recruit consenting volunteers only after preparation is approved.
 
 Independent review and participant recruitment belong to later phases.
