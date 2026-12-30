@@ -69,7 +69,4 @@ The current implementation was reviewed against the bounded source, input, fuel,
 and telemetry contracts above. The runtime has no host I/O instructions. CLI
 file reads are bounded and signal callbacks remain application-owned.
 
-For release, re-run the full CI matrix and review the packaged files with
-`npm pack --dry-run`. The existing CLI byte-input test has a newline
-expectation mismatch; the release gate stays open until the shared test is fixed
-and CI passes. This review is a self-review and does not certify a stable release.
+For release, run the required Linux and Windows CI matrix on Node 22, 24 and 26 and review the packaged files with `npm pack --dry-run`. macOS remains unverified. This review is a self-review and does not certify an independent security audit.
