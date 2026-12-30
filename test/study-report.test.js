@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { manifestUrl, manifestHash, summarize } from "../scripts/study-report.js";
+import { manifestUrl, manifestHash, summarize, pairedComparison } from "../scripts/study-report.js";
 
 const bytes = await readFile(manifestUrl);
 const manifest = JSON.parse(bytes);
@@ -65,4 +65,33 @@ test("reports null medians when no one solves", () => {
   const report = summarize(manifest, hash, data);
   assert.equal(report[0].tasks[0].medianSolveSeconds, null);
   assert.equal(report[0].tasks[0].withdrawn, 2);
+});
+
+test("paired comparisons preserve participant pairs and are reproducible", () => {
+  const data = fixture();
+  for (const row of data.records) {
+    if (row.language === "malbolge") {
+      row.status = row.participant === "p02" ? "solved" : "timeout";
+      row.verified = row.status === "solved";
+      row.seconds = row.verified ? 120 : manifest.timeLimitSeconds;
+    }
+  }
+  const report = pairedComparison(manifest, hash, data, { resamples: 500, seed: 42 });
+  assert.deepEqual(report, pairedComparison(manifest, hash, data, { resamples: 500, seed: 42 }));
+  for (const task of report.tasks) {
+    assert.equal(task.solveRateDifference, 0);
+    assert.deepEqual(task.percentileInterval95, [-1, 1]);
+  }
+  assert.throws(() => pairedComparison(manifest, hash, data, { seed: 0 }));
+  data.records.pop();
+  assert.throws(() => pairedComparison(manifest, hash, data));
+});
+
+test("paired comparison handles identical outcomes and withdrawals", () => {
+  const data = fixture();
+  for (const row of data.records) row.status = "withdrawn";
+  for (const task of pairedComparison(manifest, hash, data).tasks) {
+    assert.equal(task.solveRateDifference, 0);
+    assert.deepEqual(task.percentileInterval95, [0, 0]);
+  }
 });
