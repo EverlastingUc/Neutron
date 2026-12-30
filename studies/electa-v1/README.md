@@ -30,10 +30,13 @@ status (solved, timeout, withdrawn or failed), attempts, hints, seconds and
 verified. Solved records require verified true. Timeouts use the full time limit.
 
 Run `node scripts/study-report.js path/to/records.json` to produce per-task
-solve rates, counts and medians among successful participants. Rates include
+solve rates, counts and medians among successful participants, plus paired
+solve-rate differences (Electa minus Malbolge). The report includes a seeded
+participant-paired bootstrap percentile interval for each task. Rates include
 withdrawals in the denominator. Report withdrawals separately and consider
-sensitivity analyses, paired comparisons and uncertainty intervals before
-drawing comparative conclusions.
+sensitivity analyses before drawing comparative conclusions. Intervals are
+descriptive, especially with small samples, and do not establish a universal
+difficulty ranking. The tool does not adjust for multiple comparisons.
 
 No participant data or study results are included. The reporting tool trusts
 moderator verification and does not independently validate submitted programs.
