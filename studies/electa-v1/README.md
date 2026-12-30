@@ -1,5 +1,9 @@
 # Electa comparison study draft
 
+The [study plan](STUDY-PLAN.md) covers objectives, evidence, eligibility,
+sample-size planning and the [consent template](CONSENT.md). Independent
+review and pilot approval are pending.
+
 The task file contains language-neutral briefs and byte-level test cases.
 These are proposed scored tasks. Independent review and piloting must check
 that the tasks, tools and time budget are fair for both languages before
