@@ -42,5 +42,5 @@ jobs:
           - Examples, challenges and release verification tools.
 
           ## Limitations
-          The independent difficulty study has not established a comparative ranking. Client signals are untrusted and server-side authorization remains necessary. External security review is deployment-dependent.
+          Linux and Windows are verified on Node 22, 24 and 26. macOS remains unverified. The independent difficulty study has not established a comparative ranking. Client signals are untrusted and server-side authorization remains necessary. External security review is deployment-dependent.
           NOTES
