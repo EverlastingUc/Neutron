@@ -2,17 +2,12 @@
 
 ## Local verification
 
-- `npm run release:check` passed on Node 24.
-- `npm pack --dry-run --json` was reviewed. The package includes the
-  documented source, examples, challenges, documentation, license, changelog,
-  and package manifest. The release scripts and tests are not included.
-- The manifest declares no runtime dependencies and retains `private: true`.
-- The runtime test suite covers all defined single-step opcodes and rejects
-  all reserved opcodes. Existing tests cover jumps, wrapping, EOF, and fuel.
+- Node 24: 81 tests passed.
+- `npm run release:check` passed.
+- `npm pack --dry-run` was reviewed. The manifest retains `private: true` and declares no runtime dependencies.
 
-## Open gates
+## Release scope
 
-The CLI byte-input newline assertion was corrected. Verify the full
-cross-platform matrix on the release commit before tagging.
-The v1.0.0 specification freeze, release version, and tag remain pending.
-No independent difficulty ranking has been established.
+The required CI platforms are Linux and Windows on Node 22, 24 and 26. macOS hosted jobs were repeatedly queued and cancelled before execution. macOS compatibility remains unverified and is outside the required v1.0.0 gate.
+
+The specification and package version are prepared. Publish only after CI passes for the exact release commit. No independent difficulty ranking has been established.
