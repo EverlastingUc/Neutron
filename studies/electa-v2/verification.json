@@ -1,0 +1,49 @@
+{
+  "manifestSha256": "818ba66945f0e0003d1f45fc138becc56199b59b15012ab0ec8fcb1e107d9136",
+  "results": [
+    {
+      "id": "literal",
+      "outputHex": "41",
+      "electaSha256": "a1076fd6f7af5456d3314473625563d975b07c875c722eec98f7c9931c7db6ee",
+      "malbolgeSha256": "f1c7bc1589e1bd70c05ddf4dbeafb9e978ad38f7ac07537262b6a1c8640ea60a",
+      "status": "pass"
+    },
+    {
+      "id": "pair",
+      "outputHex": "4142",
+      "electaSha256": "4d2b748f4893ae52acca2f498e73e0e84df4d7329b1c0420e29844649b5fefeb",
+      "malbolgeSha256": "b36bed51c8e38a50b842bb844a2afab3d52f735b8374f3f80d0e6928c58785ed",
+      "status": "pass"
+    },
+    {
+      "id": "triple",
+      "outputHex": "414243",
+      "electaSha256": "fe9e5b225d7e3b7c7bd0c872b92341b2fc78a8647ae724f38f63a895c8d64559",
+      "malbolgeSha256": "85c2baf65dd6062337d8615c4fce82b26615a02a50ea769f230ec3b22740490a",
+      "status": "pass"
+    },
+    {
+      "id": "repeat",
+      "outputHex": "4141",
+      "electaSha256": "b2531641f38df5e3374d4890f3a0ebf025853a0a72212c27a2c29119a362d7e0",
+      "malbolgeSha256": "8667c755c15a74389c84df336c82ce423fda8586c50bf38600a3e5e270f88921",
+      "status": "pass"
+    },
+    {
+      "id": "reverse",
+      "outputHex": "4241",
+      "electaSha256": "2ad56d3ec766dcd9a419553b8c87ff93b6af665d071692831f71bbbc53971a4a",
+      "malbolgeSha256": "0158901f15477e35d840dcc16a5d7b0b51284bc2bc7311f02bd6d0685092de19",
+      "status": "pass"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-30",
+    "electa": "Neutron v1.0.0 reference runtime",
+    "malbolge": "Ben Olmstead public-domain C interpreter, esovm/malbolge-1@aa02b915886daeac63fc10eda0d9069da4543eef",
+    "malbolgeSourceBlob": "5508d86c5802e518d5955fdab72e36b165104e53",
+    "generator": "wallstop/malbolge-toolkit@84c921911ee5c1f46e1a0b14bfffe4aae83d9e59",
+    "generatorSeed": 42,
+    "notes": "Generated solutions used only for technical validation. They are not participant data or evidence of equal difficulty."
+  }
+}
