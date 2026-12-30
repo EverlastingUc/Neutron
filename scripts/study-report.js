@@ -109,13 +109,20 @@ export function pairedComparison(manifest, hash, data, { resamples = 2000, seed 
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
-    const bytes = await readFile(manifestUrl);
+    const args = process.argv.slice(2);
+    let selectedManifest = manifestUrl;
+    if (args[0] === "--manifest") {
+      if (!args[1]) throw new Error("--manifest requires a path.");
+      selectedManifest = resolve(args[1]);
+      args.splice(0, 2);
+    }
+    const bytes = await readFile(selectedManifest);
     const hash = manifestHash(bytes);
-    if (process.argv[2] === "--hash") console.log(hash);
+    if (args[0] === "--hash") console.log(hash);
     else {
-      if (!process.argv[2]) throw new Error("Usage: node scripts/study-report.js <records.json> or --hash");
+      if (!args[0]) throw new Error("Usage: node scripts/study-report.js [--manifest path] <records.json> or --hash");
       const manifest = JSON.parse(bytes);
-      const data = JSON.parse(await readFile(process.argv[2], "utf8"));
+      const data = JSON.parse(await readFile(args[0], "utf8"));
       const report = summarize(manifest, hash, data);
       console.log(JSON.stringify({manifestSha256: hash, results: report,
         paired: pairedComparison(manifest, hash, data)}, null, 2));
