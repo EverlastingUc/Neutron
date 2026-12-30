@@ -1,5 +1,8 @@
 # Electa comparison study draft
 
+**Do not preregister this task set.** The [challenge review](CHALLENGE-REVIEW.md)
+found input-dependent tasks incompatible with the current Electa decoder.
+
 The [study plan](STUDY-PLAN.md) covers objectives, evidence, eligibility,
 sample-size planning and the [consent template](CONSENT.md). Independent
 review and pilot approval are pending.
