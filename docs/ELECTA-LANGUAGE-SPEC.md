@@ -1,6 +1,6 @@
 # Electa Language Specification — v1.0.0
 
-Status: v1.0.0 release candidate contract. The source alphabet, instruction semantics, and error codes below preserve the v0.1 baseline. Changes require updating this document and its conformance fixtures together.
+Status: v1.0.0 released contract. The source alphabet, instruction semantics, and error codes below preserve the v0.1 baseline. Changes require updating this document and its conformance fixtures together.
 
 ## 1. Design goals
 
@@ -137,11 +137,11 @@ An implementation conforms only if it:
 
 ## 9. Open design note
 
-This draft intentionally fixes a small machine before adding more complexity. Any proposed instruction or decoding change must come with a versioned spec update, test vectors, and a migration note. The v1.0.0 implementation must not silently reinterpret existing programs.
+This specification fixes the v1.0.0 machine. Any proposed instruction or decoding change must come with a versioned spec update, test vectors, and a migration note. The v1.0.0 implementation must not silently reinterpret existing programs.
 
 ## Baseline compatibility
 
 The v0.1 baseline defines the alphabet, opcode table, key evolution, output
 grammar, and limits in this document. Changes to any of these require matching
-conformance fixtures and a versioned specification update. The v1.0.0 release candidate
-uses this frozen baseline subject to the release acceptance checklist.
+conformance fixtures and a versioned specification update. The v1.0.0 release
+uses this frozen baseline.
