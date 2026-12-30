@@ -48,7 +48,7 @@ Out of scope for v1.0.0: native machine-code compilation, a JIT, a package regis
 - [x] **11 — Quality & security hardening**: deterministic property/fuzz tests, adversarial Consoler inputs, source/input/program/fuel ceilings, bounded CLI file reads, dependency inventory, and residual-risk review are implemented and documented.
 - [x] **12 — Documentation & examples**: beginner Electa tutorial, language/runtime/CLI references, Consoler integration and privacy guides, FAQ, architecture diagrams, runnable `.el` examples, and example conformance tests.
 - [x] **13A — Release infrastructure**: MIT license, changelog, semantic versioning policy, package-content whitelist, dependency-free release preflight, Linux/Windows Node CI matrix, and v1.0.0 acceptance checklist are in place.
-- [ ] **13B — Release verification**: require green CI on Linux and Windows with Node 22/24/26, review package contents and release notes, then tag a stable version. macOS verification is optional and remains unverified.
+- [x] **13B — Release verification**: Linux and Windows Node 22/24/26 CI passed on release commit `f2a96aed84eff634026135124c09ccc14ebe2307`. The `v1.0.0` tag and release were published. macOS remains unverified and is optional.
 
 ## Completion policy
 
